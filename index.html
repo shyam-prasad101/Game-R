@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Gravity Flip Runner</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div id="gameContainer">
+    <canvas id="gameCanvas" aria-label="Gravity Flip Runner game canvas"></canvas>
+
+    <!-- Top HUD -->
+    <header id="hud" class="hud" aria-live="polite">
+      <div class="hud-left">
+        <div class="stat-pill">
+          <span class="stat-label">SCORE</span>
+          <span id="scoreValue" class="stat-value">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">BEST</span>
+          <span id="highScoreValue" class="stat-value accent-yellow">0</span>
+        </div>
+        <div class="stat-pill speed-pill">
+          <span class="stat-label">SPEED</span>
+          <span id="speedValue" class="stat-value accent-magenta">1.0x</span>
+        </div>
+      </div>
+
+      <div id="shieldIndicator" class="shield-pill hidden">
+        <span class="shield-dot"></span>
+        <span class="shield-label">SHIELD</span>
+        <span id="shieldTimerValue" class="shield-time">5.0s</span>
+      </div>
+
+      <div class="hud-right">
+        <button id="muteBtn" class="icon-btn" type="button" title="Toggle Sound (M)" aria-label="Toggle Sound">
+          <span id="muteIcon">SFX ON</span>
+        </button>
+        <button id="pauseBtn" class="icon-btn hidden" type="button" title="Pause Game (P)" aria-label="Pause Game">
+          PAUSE
+        </button>
+      </div>
+    </header>
+
+    <!-- Start Screen -->
+    <section id="startScreen" class="overlay-screen">
+      <div class="panel">
+        <p class="eyebrow">NEON TUNNEL PROTOCOL</p>
+        <h1 class="game-title">GRAVITY FLIP<br /><span>RUNNER</span></h1>
+        <p class="subtitle">Invert gravity to dodge spikes, moving blocks, and laser gates.</p>
+
+        <div class="controls-grid">
+          <div class="control-item">
+            <kbd>SPACE</kbd> / <kbd>↑</kbd> / <kbd>TAP</kbd>
+            <span>Flip Gravity</span>
+          </div>
+          <div class="control-item">
+            <kbd>P</kbd>
+            <span>Pause</span>
+          </div>
+          <div class="control-item">
+            <kbd>M</kbd>
+            <span>Mute Audio</span>
+          </div>
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-item"><i class="dot orb-dot"></i> Energy Orb +25</span>
+          <span class="legend-item"><i class="dot shield-dot-legend"></i> Shield Orb (5s)</span>
+        </div>
+
+        <p class="best-line">HIGH SCORE: <strong id="startHighScore">0</strong></p>
+        <button id="startBtn" class="primary-btn" type="button">LAUNCH RUN</button>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="pauseScreen" class="overlay-screen hidden">
+      <div class="panel compact">
+        <p class="eyebrow">SYSTEM PAUSED</p>
+        <h2 class="overlay-title">RUN SUSPENDED</h2>
+        <div class="btn-stack">
+          <button id="resumeBtn" class="primary-btn" type="button">RESUME (P)</button>
+          <button id="pauseRestartBtn" class="secondary-btn" type="button">RESTART</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Screen -->
+    <section id="gameOverScreen" class="overlay-screen hidden">
+      <div class="panel">
+        <p class="eyebrow danger">SIGNAL LOST</p>
+        <h2 class="overlay-title">RUN TERMINATED</h2>
+        <p id="newHighScoreBadge" class="new-best hidden">NEW HIGH SCORE!</p>
+
+        <div class="summary-grid">
+          <div class="summary-box">
+            <span class="stat-label">FINAL SCORE</span>
+            <strong id="finalScoreValue" class="summary-val">0</strong>
+          </div>
+          <div class="summary-box">
+            <span class="stat-label">DISTANCE</span>
+            <strong id="finalDistanceValue" class="summary-val">0m</strong>
+          </div>
+          <div class="summary-box">
+            <span class="stat-label">ORBS</span>
+            <strong id="finalOrbsValue" class="summary-val">0</strong>
+          </div>
+          <div class="summary-box">
+            <span class="stat-label">BEST</span>
+            <strong id="finalBestValue" class="summary-val accent-yellow">0</strong>
+          </div>
+        </div>
+
+        <button id="restartBtn" class="primary-btn" type="button">PLAY AGAIN</button>
+        <p class="hint-text">Press Space or Enter to restart</p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
