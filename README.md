@@ -4,21 +4,17 @@
 
 A neon-soaked 2D browser game where a tiny glowing hero sprints through a tunnel, flipping gravity to dodge things that really want them dead. Built with **HTML5 Canvas, vanilla JavaScript, and CSS**. No libraries, no frameworks, no `node_modules` folder the size of a small moon.
 
-> 📸 *Screenshot goes here once the game works. Right now this space is held by a placeholder and optimism.*
-> `![Gameplay](docs/screenshot.png)`
+
+> <img width="1905" height="964" alt="image" src="https://github.com/user-attachments/assets/3f9cec68-4526-408b-8fb4-1e07390ad5e9" />
+
 
 ---
 
 ## 🕹️ Play It
 
 No installation. No sign-up. No "we value your privacy" popup. Just:
-////
 CLICK HERE:
 https://shyam-prasad101.github.io/Game-R/
-////
-Then open `index.html` in any modern browser (Chrome, Firefox, Edge, Safari). That's it. If it doesn't work, try turning your browser off and on again. 🙃
-
----
 
 ## 🎯 How to Play
 
