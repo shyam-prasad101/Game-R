@@ -12,12 +12,10 @@ A neon-soaked 2D browser game where a tiny glowing hero sprints through a tunnel
 ## 🕹️ Play It
 
 No installation. No sign-up. No "we value your privacy" popup. Just:
-
-```bash
-git clone https://github.com/shyam-prasad101/Game-R.git
-cd Game-R
-```
-
+////
+CLICK HERE:
+https://shyam-prasad101.github.io/Game-R/
+////
 Then open `index.html` in any modern browser (Chrome, Firefox, Edge, Safari). That's it. If it doesn't work, try turning your browser off and on again. 🙃
 
 ---
